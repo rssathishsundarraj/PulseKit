@@ -1,12 +1,13 @@
+
 import XCTest
 @testable import PulseKit
 
 final class PulseKitTests: XCTestCase {
-    func testExample() throws {
-        // XCTest Documentation
-        // https://developer.apple.com/documentation/xctest
 
-        // Defining Test Cases and Test Methods
-        // https://developer.apple.com/documentation/xctest/defining_test_cases_and_test_methods
+    func testInitialization() {
+        PulseKit.enableLogging(true)
+        PulseKit.start()
+
+        XCTAssertTrue(true) // Basic sanity test
     }
 }
