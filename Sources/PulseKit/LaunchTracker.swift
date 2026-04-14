@@ -9,12 +9,16 @@ import Foundation
 
 final class LaunchTracker {
 
-    private var startTime: CFAbsoluteTime = CFAbsoluteTimeGetCurrent()
+    private let processStart = ProcessInfo.processInfo.systemUptime
 
     func trackLaunch() {
-        let endTime = CFAbsoluteTimeGetCurrent()
-        let launchTime = endTime - startTime
+        let start = processStart
 
-        print("[PulseKit] App Launch Time: \(launchTime) seconds")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            let now = ProcessInfo.processInfo.systemUptime
+            let launchTime = now - start
+
+            print("[PulseKit] App Launch Time: \(launchTime) seconds")
+        }
     }
 }
